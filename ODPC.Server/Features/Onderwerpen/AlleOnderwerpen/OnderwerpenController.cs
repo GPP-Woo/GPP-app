@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using ODPC.Apis.Odrc;
 
 namespace ODPC.Features.Onderwerpen.AlleOnderwerpen
@@ -12,7 +13,11 @@ namespace ODPC.Features.Onderwerpen.AlleOnderwerpen
         {
             // onderwerpen ophalen uit het ODRC
             using var client = clientFactory.Create("Onderwerpen ophalen");
-            var url = $"/api/{version}/onderwerpen?page={page}&publicatiestatus=concept,gepubliceerd";
+            var url = QueryHelpers.AddQueryString($"/api/{version}/onderwerpen", new Dictionary<string, string?>
+            {
+                ["page"] = page,
+                ["publicatiestatus"] = "concept,gepubliceerd"
+            });
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 

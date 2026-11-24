@@ -1,6 +1,6 @@
-﻿using System.Net;
-using System.Text.Json.Nodes;
+﻿using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using ODPC.Apis.Odrc;
 using ODPC.Authentication;
 
@@ -63,12 +63,14 @@ namespace ODPC.Features.Publicaties.PublicatiesOverzicht
             }
             else
             {
-                parameters.Add("eigenaar", WebUtility.UrlEncode(user.Id));
+                parameters.Add("eigenaar", user.Id);
             }
 
             // publicaties ophalen uit het ODRC
 
-            var url = $"/api/{version}/publicaties?{UrlHelper.BuildQueryString(parameters)}";
+            var url = QueryHelpers.AddQueryString(
+                $"/api/{version}/publicaties",
+                parameters.Where(p => !string.IsNullOrEmpty(p.Value)));
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 

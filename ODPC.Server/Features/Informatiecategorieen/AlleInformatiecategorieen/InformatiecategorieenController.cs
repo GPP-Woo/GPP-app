@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using ODPC.Apis.Odrc;
 
 namespace ODPC.Features.Informatiecategorieen.AlleInformatiecategorieen
@@ -12,7 +13,10 @@ namespace ODPC.Features.Informatiecategorieen.AlleInformatiecategorieen
         {
             // infocategorien ophalen uit het ODRC
             using var client = clientFactory.Create("Informatiecategorieen ophalen");
-            var url = $"/api/{version}/informatiecategorieen?page={page}";
+            var url = QueryHelpers.AddQueryString($"/api/{version}/informatiecategorieen", new Dictionary<string, string?>
+            {
+                ["page"] = page
+            });
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 

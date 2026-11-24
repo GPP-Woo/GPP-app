@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using ODPC.Apis.Odrc;
 using ODPC.Authentication;
 using ODPC.Features.Publicaties;
@@ -60,7 +61,12 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
 
             using var client = clientFactory.Create("Documenten ophalen");
 
-            var url = $"/api/{version}/documenten?publicatie={publicatie}&sorteer=officiele_titel&page={page}";
+            var url = QueryHelpers.AddQueryString($"/api/{version}/documenten", new Dictionary<string, string?>
+            {
+                ["publicatie"] = publicatie.ToString(),
+                ["sorteer"] = "officiele_titel",
+                ["page"] = page
+            });
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 
