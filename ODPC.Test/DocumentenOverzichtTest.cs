@@ -46,7 +46,7 @@ namespace ODPC.Test
 
             var controller = new DocumentenOverzichtController(bank.ClientFactory, new StubGebruikersgroepService([], isGebruiker));
 
-            return (await controller.Get("v2", s_publicatie, s_user, default), bank);
+            return (await controller.Get(s_publicatie, s_user, default), bank);
         }
 
         private static int Count(IActionResult result) =>
@@ -85,7 +85,7 @@ namespace ODPC.Test
             var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, s_publicatieUrl, HttpStatusCode.InternalServerError);
             var controller = new DocumentenOverzichtController(bank.ClientFactory, new StubGebruikersgroepService([], true));
 
-            var result = await controller.Get("v2", s_publicatie, s_user, default);
+            var result = await controller.Get(s_publicatie, s_user, default);
 
             Assert.AreEqual(502, (result as StatusCodeResult)?.StatusCode);
         }

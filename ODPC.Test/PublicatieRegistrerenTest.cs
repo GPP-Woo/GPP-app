@@ -28,7 +28,7 @@ namespace ODPC.Test
             var created = new Publicatie { Uuid = Guid.NewGuid(), OfficieleTitel = "Titel" };
             var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Post, "/api/v2/publicaties", HttpStatusCode.Created, created);
 
-            var result = await CreateController(bank, s_organisatie, s_categorie).Post("v2", CreatePublicatie(), default);
+            var result = await CreateController(bank, s_organisatie, s_categorie).Post(CreatePublicatie(), default);
 
             var ok = result as OkObjectResult;
             Assert.IsNotNull(ok);
@@ -44,7 +44,7 @@ namespace ODPC.Test
             var publicatie = CreatePublicatie();
             publicatie.EigenaarGroep = null;
 
-            var result = await CreateController(bank, s_organisatie, s_categorie).Post("v2", publicatie, default);
+            var result = await CreateController(bank, s_organisatie, s_categorie).Post(publicatie, default);
 
             Assert.IsInstanceOfType<BadRequestObjectResult>(result);
             Assert.AreEqual(0, bank.Requests.Count);
@@ -55,7 +55,7 @@ namespace ODPC.Test
         {
             var bank = new StubPublicatiebankHandler();
 
-            var result = await CreateController(bank, s_organisatie).Post("v2", CreatePublicatie(), default);
+            var result = await CreateController(bank, s_organisatie).Post(CreatePublicatie(), default);
 
             Assert.IsInstanceOfType<BadRequestObjectResult>(result);
             Assert.AreEqual(0, bank.Requests.Count);
@@ -67,7 +67,7 @@ namespace ODPC.Test
             var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Post, "/api/v2/publicaties", HttpStatusCode.InternalServerError);
 
             var ex = await Assert.ThrowsExactlyAsync<HttpRequestException>(() =>
-                CreateController(bank, s_organisatie, s_categorie).Post("v2", CreatePublicatie(), default));
+                CreateController(bank, s_organisatie, s_categorie).Post(CreatePublicatie(), default));
 
             Assert.AreEqual(HttpStatusCode.InternalServerError, ex.StatusCode);
         }

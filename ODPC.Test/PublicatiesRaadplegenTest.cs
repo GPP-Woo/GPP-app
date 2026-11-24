@@ -38,11 +38,11 @@ namespace ODPC.Test
 
         private static Task<IActionResult> GetOverzichtAsync(StubPublicatiebankHandler bank, bool isGebruiker, string? eigenaarGroep = null) =>
             new PublicatiesOverzichtController(bank.ClientFactory, s_user, new StubGebruikersgroepService([], isGebruiker))
-                .Get("v2", default, eigenaarGroep: eigenaarGroep);
+                .Get(default, eigenaarGroep: eigenaarGroep);
 
         private static Task<IActionResult> GetDetailsAsync(StubPublicatiebankHandler bank, bool isGebruiker) =>
             new PublicatieDetailsController(bank.ClientFactory, s_user, new StubGebruikersgroepService([], isGebruiker))
-                .Put("v2", s_uuid, default);
+                .Put(s_uuid, default);
 
         private static int Count(IActionResult result) =>
             ((PagedResponseModel<System.Text.Json.Nodes.JsonNode>)((OkObjectResult)result).Value!).Count;
@@ -70,6 +70,19 @@ namespace ODPC.Test
             var query = bank.Requests.Single().PathAndQuery;
             StringAssert.Contains(query, $"eigenaarGroep={s_groep}");
             Assert.IsFalse(query.Contains("eigenaar="));
+        }
+
+        [TestMethod]
+        public async Task Overzicht_codeert_queryparameters_zodat_geen_filter_geinjecteerd_kan_worden()
+        {
+            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v2/publicaties", HttpStatusCode.OK, Page());
+
+            await new PublicatiesOverzichtController(bank.ClientFactory, s_user, new StubGebruikersgroepService([], false))
+                .Get(default, page: $"1&eigenaarGroep={s_groep}");
+
+            var query = bank.Requests.Single().PathAndQuery;
+            StringAssert.Contains(query, $"page=1%26eigenaarGroep%3D{s_groep}");
+            Assert.IsFalse(query.Contains("&eigenaarGroep="));
         }
 
         [TestMethod]
