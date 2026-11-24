@@ -28,7 +28,7 @@ namespace ODPC.Test
             setup(bank);
 
             var controller = new PublicatieBijwerkenController(context, bank.ClientFactory, new StubGebruikersgroepService([], isGebruiker));
-            var result = await controller.Put("v2", s_uuid, Create("gepubliceerd"), default);
+            var result = await controller.Put(s_uuid, Create("gepubliceerd"), default);
 
             return (result, bank);
         }
