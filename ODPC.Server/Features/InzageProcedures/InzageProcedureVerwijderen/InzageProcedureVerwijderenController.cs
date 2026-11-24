@@ -9,12 +9,12 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureVerwijderen
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpDelete("api/{version}/inzageprocedure/{uuid:guid}")]
-        public async Task<IActionResult> Delete(string version, Guid uuid, CancellationToken token)
+        [HttpDelete("api/v2/inzageprocedure/{uuid:guid}")]
+        public async Task<IActionResult> Delete(Guid uuid, CancellationToken token)
         {
             using var client = clientFactory.Create("Inzageprocedure verwijderen");
 
-            var url = $"/api/{version}/inzageprocedure/{uuid}";
+            var url = $"/api/v2/inzageprocedure/{uuid}";
 
             // bestaande inzageprocedure ophalen: de daaraan gekoppelde publicatie is leidend voor de autorisatiecheck
             using var getResponse = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
@@ -34,7 +34,7 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureVerwijderen
             // publicatie ophalen
 
             using var publicatieResponse = await client.GetAsync(
-                $"/api/{version}/publicaties/{bestaandeInzageProcedure.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                $"/api/v2/publicaties/{bestaandeInzageProcedure.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {

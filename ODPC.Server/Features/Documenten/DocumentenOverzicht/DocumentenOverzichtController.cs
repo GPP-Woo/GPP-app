@@ -12,9 +12,8 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpGet("api/{version}/documenten")]
+        [HttpGet("api/v2/documenten")]
         public async Task<IActionResult> Get(
-            string version,
             [FromQuery] Guid publicatie,
             OdpcUser user,
             CancellationToken token,
@@ -27,7 +26,7 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
             using var publicatieClient = clientFactory.Create("Publicatie ophalen");
 
             using var publicatieResponse =
-                await publicatieClient.GetAsync($"/api/{version}/publicaties/{publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                await publicatieClient.GetAsync($"/api/v2/publicaties/{publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {
@@ -61,7 +60,7 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
 
             using var client = clientFactory.Create("Documenten ophalen");
 
-            var url = QueryHelpers.AddQueryString($"/api/{version}/documenten", new Dictionary<string, string?>
+            var url = QueryHelpers.AddQueryString("/api/v2/documenten", new Dictionary<string, string?>
             {
                 ["publicatie"] = publicatie.ToString(),
                 ["sorteer"] = "officiele_titel",

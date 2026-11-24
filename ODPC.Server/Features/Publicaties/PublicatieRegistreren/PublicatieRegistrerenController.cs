@@ -8,8 +8,8 @@ namespace ODPC.Features.Publicaties.PublicatieRegistreren
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpPost("api/{version}/publicaties")]
-        public async Task<IActionResult> Post(string version, Publicatie publicatie, CancellationToken token)
+        [HttpPost("api/v2/publicaties")]
+        public async Task<IActionResult> Post(Publicatie publicatie, CancellationToken token)
         {
             Guid? eigenaarGroepIdentifier = Guid.TryParse(publicatie.EigenaarGroep?.identifier, out var identifier)
                 ? identifier
@@ -45,7 +45,7 @@ namespace ODPC.Features.Publicaties.PublicatieRegistreren
 
             using var client = clientFactory.Create("Publicatie registreren");
 
-            var url = $"/api/{version}/publicaties";
+            var url = "/api/v2/publicaties";
 
             using var response = await client.PostAsJsonAsync<Publicatie>(url, publicatie, token);
 

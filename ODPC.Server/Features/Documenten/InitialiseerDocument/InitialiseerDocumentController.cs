@@ -8,14 +8,14 @@ namespace ODPC.Features.Documenten.InitialiseerDocument
     [ApiController]
     public class InitialiseerDocumentController(IOdrcClientFactory clientFactory, OdpcUser user) : ControllerBase
     {
-        [HttpPost("api/{version}/documenten")]
-        public async Task<IActionResult> Post(string version, PublicatieDocumentUpsert document, CancellationToken token)
+        [HttpPost("api/v2/documenten")]
+        public async Task<IActionResult> Post(PublicatieDocumentUpsert document, CancellationToken token)
         {
             using var client = clientFactory.Create("Initialiseer document");
 
             // publicatie ophalen
             using var publicatieResponse =
-                await client.GetAsync($"/api/{version}/publicaties/{document.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                await client.GetAsync($"/api/v2/publicaties/{document.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {
@@ -30,7 +30,7 @@ namespace ODPC.Features.Documenten.InitialiseerDocument
             }
 
             // document initialiseren
-            var url = $"/api/{version}/documenten";
+            var url = "/api/v2/documenten";
 
             using var response = await client.PostAsJsonAsync(url, document, token);
 

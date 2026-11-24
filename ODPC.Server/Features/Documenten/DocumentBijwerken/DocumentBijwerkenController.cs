@@ -7,12 +7,12 @@ namespace ODPC.Features.Documenten.DocumentBijwerken
     [ApiController]
     public class DocumentBijwerkenController(IOdrcClientFactory clientFactory, OdpcUser user) : ControllerBase
     {
-        [HttpPut("api/{version}/documenten/{uuid:guid}")]
-        public async Task<IActionResult> Put(string version, Guid uuid, PublicatieDocumentUpsert document, CancellationToken token)
+        [HttpPut("api/v2/documenten/{uuid:guid}")]
+        public async Task<IActionResult> Put(Guid uuid, PublicatieDocumentUpsert document, CancellationToken token)
         {
             using var client = clientFactory.Create("Document bijwerken");
 
-            var url = $"/api/{version}/documenten/{uuid}";
+            var url = $"/api/v2/documenten/{uuid}";
 
             // document ophalen
             using var getResponse = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);

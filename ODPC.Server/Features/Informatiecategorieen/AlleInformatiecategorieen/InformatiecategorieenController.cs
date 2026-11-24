@@ -8,12 +8,12 @@ namespace ODPC.Features.Informatiecategorieen.AlleInformatiecategorieen
     [ApiController]
     public class InformatiecategorieenController(IOdrcClientFactory clientFactory) : ControllerBase
     {
-        [HttpGet("api/{version}/informatiecategorieen")]
-        public async Task<IActionResult> Get(string version, CancellationToken token, [FromQuery] string? page = "1")
+        [HttpGet("api/v2/informatiecategorieen")]
+        public async Task<IActionResult> Get(CancellationToken token, [FromQuery] string? page = "1")
         {
             // infocategorien ophalen uit het ODRC
             using var client = clientFactory.Create("Informatiecategorieen ophalen");
-            var url = QueryHelpers.AddQueryString($"/api/{version}/informatiecategorieen", new Dictionary<string, string?>
+            var url = QueryHelpers.AddQueryString("/api/v2/informatiecategorieen", new Dictionary<string, string?>
             {
                 ["page"] = page
             });

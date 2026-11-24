@@ -12,9 +12,8 @@ namespace ODPC.Features.Publicaties.PublicatiesOverzicht
         OdpcUser user,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpGet("api/{version}/publicaties")]
+        [HttpGet("api/v2/publicaties")]
         public async Task<IActionResult> Get(
-            string version,
             CancellationToken token,
             [FromQuery] string? page = "1",
             [FromQuery] string? sorteer = "-registratiedatum",
@@ -69,7 +68,7 @@ namespace ODPC.Features.Publicaties.PublicatiesOverzicht
             // publicaties ophalen uit het ODRC
 
             var url = QueryHelpers.AddQueryString(
-                $"/api/{version}/publicaties",
+                "/api/v2/publicaties",
                 parameters.Where(p => !string.IsNullOrEmpty(p.Value)));
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
