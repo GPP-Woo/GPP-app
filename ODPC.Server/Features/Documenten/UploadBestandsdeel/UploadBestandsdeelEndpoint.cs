@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ODPC.Apis.Odrc;
+using ODPC.Authentication;
 
 namespace ODPC.Features.Documenten.UploadBestandsdeel
 {
@@ -7,8 +8,27 @@ namespace ODPC.Features.Documenten.UploadBestandsdeel
     {
         public static void Map(IEndpointRouteBuilder builder) => builder.MapPut(
             "api/{version}/documenten/{docUuid:guid}/bestandsdelen/{partUuid:guid}",
-            async (HttpRequest request, IOdrcClientFactory clientFactory, IConfiguration config, CancellationToken token) =>
+            async (string version, Guid docUuid, HttpRequest request, IOdrcClientFactory clientFactory, OdpcUser user, IConfiguration config, CancellationToken token) =>
             {
+                // document ophalen
+                using var documentClient = clientFactory.Create("Document ophalen");
+
+                using var documentResponse =
+                    await documentClient.GetAsync($"/api/{version}/documenten/{docUuid}", HttpCompletionOption.ResponseHeadersRead, token);
+
+                if (!documentResponse.IsSuccessStatusCode)
+                {
+                    return Results.StatusCode(502);
+                }
+
+                var documentJson = await documentResponse.Content.ReadFromJsonAsync<PublicatieDocument>(token);
+
+                if (!string.Equals(documentJson?.Eigenaar?.identifier, user.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    return Results.NotFound();
+                }
+
+                // bestandsdeel uploaden
                 using var client = clientFactory.Create("Upload bestandsdeel");
                 var timeoutInMinutes = int.TryParse(config["UPLOAD_TIMEOUT_MINUTES"], out var m)
                     ? m
