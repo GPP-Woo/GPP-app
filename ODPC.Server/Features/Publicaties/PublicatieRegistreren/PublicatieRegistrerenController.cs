@@ -1,12 +1,14 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ODPC.Apis.Odrc;
+using ODPC.Authentication;
 
 namespace ODPC.Features.Publicaties.PublicatieRegistreren
 {
     [ApiController]
     public class PublicatieRegistrerenController(
         IOdrcClientFactory clientFactory,
-        IGebruikersgroepService gebruikersgroepService) : ControllerBase
+        IGebruikersgroepService gebruikersgroepService,
+        OdpcUser user) : ControllerBase
     {
         [HttpPost("api/v2/publicaties")]
         public async Task<IActionResult> Post(Publicatie publicatie, CancellationToken token)
@@ -20,6 +22,12 @@ namespace ODPC.Features.Publicaties.PublicatieRegistreren
             if (publicatie.EigenaarGroep == null)
             {
                 ModelState.AddModelError(nameof(publicatie.EigenaarGroep), "Publicatie is niet gekoppeld aan een gebruikergroep");
+                return BadRequest(ModelState);
+            }
+
+            if (eigenaarGroepIdentifier == null || !await gebruikersgroepService.IsGebruikersgroepGebruikerAsync(eigenaarGroepIdentifier.Value, token))
+            {
+                ModelState.AddModelError(nameof(publicatie.EigenaarGroep), "Gebruiker is niet geautoriseerd voor deze gebruikersgroep");
                 return BadRequest(ModelState);
             }
 
@@ -46,6 +54,8 @@ namespace ODPC.Features.Publicaties.PublicatieRegistreren
             using var client = clientFactory.Create("Publicatie registreren");
 
             var url = "/api/v2/publicaties";
+
+            publicatie.Eigenaar = new Eigenaar { identifier = user.Id, weergaveNaam = user.FullName };
 
             using var response = await client.PostAsJsonAsync<Publicatie>(url, publicatie, token);
 

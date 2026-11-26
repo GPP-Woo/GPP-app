@@ -7,7 +7,6 @@
         public required string OfficieleTitel { get; set; }
         public string? VerkorteTitel { get; set; }
         public string? Omschrijving { get; set; }
-        public Eigenaar? Eigenaar { get; set; }
         public string? Publicatiestatus { get; set; }
         public DateOnly Creatiedatum { get; set; }
         public DateTimeOffset? Ontvangstdatum { get; set; }
@@ -22,6 +21,7 @@
     // response model
     public class PublicatieDocument : PublicatieDocumentUpsert
     {
+        public Eigenaar? Eigenaar { get; set; }
         public bool? UploadVoltooid { get; set; }
     }
 

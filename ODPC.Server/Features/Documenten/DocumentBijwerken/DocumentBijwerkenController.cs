@@ -24,7 +24,7 @@ namespace ODPC.Features.Documenten.DocumentBijwerken
 
             var json = await getResponse.Content.ReadFromJsonAsync<PublicatieDocument>(token);
 
-            if (!string.Equals(json?.Eigenaar?.identifier, user.Id, StringComparison.OrdinalIgnoreCase))
+            if (json == null || !string.Equals(json.Eigenaar?.identifier, user.Id, StringComparison.OrdinalIgnoreCase))
             {
                 return NotFound();
             }

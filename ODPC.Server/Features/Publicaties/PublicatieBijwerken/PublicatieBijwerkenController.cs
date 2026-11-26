@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using ODPC.Apis.Odrc;
+using ODPC.Authentication;
 using ODPC.Data;
 
 namespace ODPC.Features.Publicaties.PublicatieBijwerken
@@ -9,7 +10,8 @@ namespace ODPC.Features.Publicaties.PublicatieBijwerken
     public class PublicatieBijwerkenController(
         OdpcDbContext context,
         IOdrcClientFactory clientFactory,
-        IGebruikersgroepService gebruikersgroepService) : ControllerBase
+        IGebruikersgroepService gebruikersgroepService,
+        OdpcUser user) : ControllerBase
     {
         [HttpPut("api/v2/publicaties/{uuid:guid}")]
         public async Task<IActionResult> Put(Guid uuid, Publicatie publicatie, CancellationToken token)
@@ -23,6 +25,12 @@ namespace ODPC.Features.Publicaties.PublicatieBijwerken
             if (publicatie.EigenaarGroep == null)
             {
                 ModelState.AddModelError(nameof(publicatie.EigenaarGroep), "Publicatie is niet gekoppeld aan een gebruikergroep");
+                return BadRequest(ModelState);
+            }
+
+            if (eigenaarGroepIdentifier == null || !await gebruikersgroepService.IsGebruikersgroepGebruikerAsync(eigenaarGroepIdentifier.Value, token))
+            {
+                ModelState.AddModelError(nameof(publicatie.EigenaarGroep), "Gebruiker is niet geautoriseerd voor deze gebruikersgroep");
                 return BadRequest(ModelState);
             }
 
@@ -75,6 +83,8 @@ namespace ODPC.Features.Publicaties.PublicatieBijwerken
             {
                 return NotFound();
             }
+
+            publicatie.Eigenaar = new Eigenaar { identifier = user.Id, weergaveNaam = user.FullName };
 
             // publicatie bijwerken
             using var putResponse = await client.PutAsJsonAsync<Publicatie>(url, publicatie, token);

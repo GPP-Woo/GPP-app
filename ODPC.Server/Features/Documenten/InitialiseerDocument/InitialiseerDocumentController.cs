@@ -24,7 +24,7 @@ namespace ODPC.Features.Documenten.InitialiseerDocument
 
             var publicatieJson = await publicatieResponse.Content.ReadFromJsonAsync<Publicatie>(token);
 
-            if (!string.Equals(publicatieJson?.Eigenaar?.identifier, user.Id, StringComparison.OrdinalIgnoreCase))
+            if (publicatieJson == null || !string.Equals(publicatieJson.Eigenaar?.identifier, user.Id, StringComparison.OrdinalIgnoreCase))
             {
                 return NotFound();
             }
