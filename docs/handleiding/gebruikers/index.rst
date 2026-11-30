@@ -257,11 +257,14 @@ daarna de volgende velden in:
 - ``Einddatum inzagetermijn`` \*: De laatste dag waarop burgers kunnen reageren. Deze moet na
   de begindatum liggen. Valt de einddatum in een weekend of op een feestdag, dan schuift de
   publicatiebank deze bij het opslaan automatisch op naar de eerstvolgende werkdag.
-- ``Beschikbaar rechtsmiddel`` \*: Kies of burgers een **Zienswijze** of een **Bezwaar** kunnen
-  indienen.
-- ``URL reactieformulier``: De link naar het formulier waarmee burgers kunnen reageren. Dit
-  veld vul je niet zelf in: na het opslaan wordt het standaardformulier voor het gekozen
-  rechtsmiddel ingevuld, zoals ingesteld in de publicatiebank.
+- ``Beschikbaar rechtsmiddel`` \*: Kies of burgers een **Zienswijze**, een **Bezwaar** of
+  **Anders / geen** kunnen indienen. Bij **Anders / geen** geef je in de ``Toelichting`` aan
+  hoe burgers zich tegen het besluit kunnen verzetten.
+- ``URL reactieformulier``: De link naar het formulier waarmee burgers kunnen reageren. Bij
+  **Zienswijze** en **Bezwaar** vul je dit veld niet zelf in: na het opslaan wordt het
+  standaardformulier voor het gekozen rechtsmiddel ingevuld, zoals ingesteld in de
+  publicatiebank. Bij **Anders / geen** kun je zelf (optioneel) een URL invullen naar de
+  website waar burgers kunnen reageren. Wissel je van rechtsmiddel, dan wordt het veld leeggemaakt.
 - ``Toelichting`` \*: Een toelichting voor burgers, bijvoorbeeld wat er ter inzage ligt en
   hoe ze kunnen reageren.
 - ``URL bekendmaking``: Indien al bekend, de link naar de officiële bekendmaking op officielebekendmakingen.nl.
