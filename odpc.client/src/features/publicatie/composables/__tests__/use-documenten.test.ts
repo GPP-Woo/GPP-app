@@ -67,7 +67,7 @@ describe("useDocumenten", () => {
 
     expect(sendDocument).toHaveBeenCalledWith(
       "POST",
-      "/api/v2/documenten",
+      "/api/v3/documenten",
       expect.objectContaining({ publicatie: "pub-1", officieleTitel: "Document" })
     );
     expect(vi.mocked(sendDocument).mock.calls[0]![2]).not.toHaveProperty("_client");
@@ -88,10 +88,10 @@ describe("useDocumenten", () => {
 
     await submitDocumenten();
 
-    expect(sendDocument).toHaveBeenCalledWith("DELETE", "/api/v2/documenten/del");
+    expect(sendDocument).toHaveBeenCalledWith("DELETE", "/api/v3/documenten/del");
     expect(sendDocument).toHaveBeenCalledWith(
       "PUT",
-      "/api/v2/documenten/upd",
+      "/api/v3/documenten/upd",
       expect.objectContaining({ publicatiestatus: PublicatieStatus.gepubliceerd })
     );
   });
@@ -112,7 +112,7 @@ describe("useDocumenten", () => {
       error: "Het uploaden is mislukt",
       upload: { status: UploadStatus.failed }
     });
-    expect(sendDocument).toHaveBeenCalledWith("PUT", "/api/v2/documenten/ok", expect.anything());
+    expect(sendDocument).toHaveBeenCalledWith("PUT", "/api/v3/documenten/ok", expect.anything());
     expect(documentenSubmitError.value).toBe(true);
     expect(submittingDocumenten.value).toBe(false);
   });
