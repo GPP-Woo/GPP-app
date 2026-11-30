@@ -107,7 +107,7 @@ Bij elke wijziging geeft de GPP-App de inlognaam en naam van de ingelogde gebrui
 de publicatiebank. Zo is in de audit trail van de publicatiebank te zien wie wat heeft
 gedaan, en wordt de juiste eigenaar van een publicatie vastgelegd.
 
-.. note:: Deze versie van de GPP-App gebruikt het ``/api/v2``-endpoint voor
+.. note:: Deze versie van de GPP-App gebruikt het ``/api/v3``-endpoint voor
    inzageprocedures van de publicatiebank. Dat is beschikbaar vanaf GPP-Publicatiebank
    3.0.0. Gebruik daarom GPP-Publicatiebank 3.0.0 of nieuwer.
 

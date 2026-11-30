@@ -7,12 +7,12 @@ namespace ODPC.Features.Documenten.DocumentVerwijderen
     [ApiController]
     public class DocumentVerwijderenController(IOdrcClientFactory clientFactory, OdpcUser user) : ControllerBase
     {
-        [HttpDelete("api/v2/documenten/{uuid:guid}")]
+        [HttpDelete("api/v3/documenten/{uuid:guid}")]
         public async Task<IActionResult> Delete(Guid uuid, CancellationToken token)
         {
             using var client = clientFactory.Create("Document verwijderen");
 
-            var url = $"/api/v2/documenten/{uuid}";
+            var url = $"/api/v3/documenten/{uuid}";
 
             // document ophalen
             using var getResponse = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);

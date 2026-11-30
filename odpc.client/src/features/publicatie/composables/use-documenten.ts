@@ -28,7 +28,7 @@ export const useDocumenten = (uuid: MaybeRefOrGetter<string | undefined>) => {
     error: documentenError,
     refetch: refetchDocumenten
   } = useAllPages<PublicatieDocument>(() =>
-    pubUuid.value ? `/api/v2/documenten/?publicatie=${pubUuid.value}` : null
+    pubUuid.value ? `/api/v3/documenten/?publicatie=${pubUuid.value}` : null
   );
 
   watch(data, (value) => (documenten.value = value ?? []));
@@ -82,16 +82,16 @@ export const useDocumenten = (uuid: MaybeRefOrGetter<string | undefined>) => {
 
     try {
       if (!doc.uuid) {
-        const created = await sendDocument<PublicatieDocument>("POST", "/api/v2/documenten", {
+        const created = await sendDocument<PublicatieDocument>("POST", "/api/v3/documenten", {
           ...meta,
           publicatie: pubUuid.value
         });
 
         await uploadDocument(_client, created.bestandsdelen);
       } else if (doc.pendingAction === "delete") {
-        await sendDocument("DELETE", `/api/v2/documenten/${doc.uuid}`);
+        await sendDocument("DELETE", `/api/v3/documenten/${doc.uuid}`);
       } else {
-        await sendDocument("PUT", `/api/v2/documenten/${doc.uuid}`, {
+        await sendDocument("PUT", `/api/v3/documenten/${doc.uuid}`, {
           ...meta,
           publicatiestatus:
             doc.pendingAction === "retract" ? PublicatieStatus.ingetrokken : doc.publicatiestatus
