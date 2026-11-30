@@ -128,8 +128,8 @@ describe("uploadFile", () => {
 
   // deliberately out of order: volgnummer decides the sequence
   const delen = [
-    { url: "https://host/api/v2/delen/2?x=1", volgnummer: 2, omvang: 6 },
-    { url: "https://host/api/v2/delen/1", volgnummer: 1, omvang: 4 }
+    { url: "https://host/api/v3/delen/2?x=1", volgnummer: 2, omvang: 6 },
+    { url: "https://host/api/v3/delen/1", volgnummer: 1, omvang: 4 }
   ];
 
   const blobText = (xhr: StubXhr) =>
@@ -154,7 +154,7 @@ describe("uploadFile", () => {
     await uploadFile(file, delen);
 
     expect(StubXhr.instances.map((x) => x.method)).toEqual(["PUT", "PUT"]);
-    expect(StubXhr.instances.map((x) => x.url)).toEqual(["/api/v2/delen/1", "/api/v2/delen/2?x=1"]);
+    expect(StubXhr.instances.map((x) => x.url)).toEqual(["/api/v3/delen/1", "/api/v3/delen/2?x=1"]);
     expect(StubXhr.instances[0].headers).toEqual({ "is-api": "true" });
     expect(await blobText(StubXhr.instances[0])).toBe("abcd");
     expect(await blobText(StubXhr.instances[1])).toBe("efghij");

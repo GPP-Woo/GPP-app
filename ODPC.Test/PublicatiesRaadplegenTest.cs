@@ -50,7 +50,7 @@ namespace ODPC.Test
         [TestMethod]
         public async Task Overzicht_filtert_op_eigenaar_zonder_eigenaargroep()
         {
-            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v2/publicaties", HttpStatusCode.OK, Page());
+            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v3/publicaties", HttpStatusCode.OK, Page());
 
             var result = await GetOverzichtAsync(bank, isGebruiker: false);
 
@@ -63,7 +63,7 @@ namespace ODPC.Test
         [TestMethod]
         public async Task Overzicht_filtert_op_eigenaargroep_voor_groepsgebruiker()
         {
-            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v2/publicaties", HttpStatusCode.OK, Page());
+            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v3/publicaties", HttpStatusCode.OK, Page());
 
             await GetOverzichtAsync(bank, isGebruiker: true, eigenaarGroep: s_groep.ToString());
 
@@ -75,7 +75,7 @@ namespace ODPC.Test
         [TestMethod]
         public async Task Overzicht_codeert_queryparameters_zodat_geen_filter_geinjecteerd_kan_worden()
         {
-            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v2/publicaties", HttpStatusCode.OK, Page());
+            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v3/publicaties", HttpStatusCode.OK, Page());
 
             await new PublicatiesOverzichtController(bank.ClientFactory, s_user, new StubGebruikersgroepService([], false))
                 .Get(default, page: $"1&eigenaarGroep={s_groep}");
@@ -110,7 +110,7 @@ namespace ODPC.Test
         [TestMethod]
         public async Task Overzicht_geeft_502_als_publicatiebank_faalt()
         {
-            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v2/publicaties", HttpStatusCode.InternalServerError);
+            var bank = new StubPublicatiebankHandler().Respond(HttpMethod.Get, "/api/v3/publicaties", HttpStatusCode.InternalServerError);
 
             var result = await GetOverzichtAsync(bank, isGebruiker: true);
 
@@ -121,7 +121,7 @@ namespace ODPC.Test
         public async Task Details_toont_publicatie_aan_groepsgebruiker()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_uuid}", HttpStatusCode.OK, Create("andere", s_groep));
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_uuid}", HttpStatusCode.OK, Create("andere", s_groep));
 
             Assert.IsInstanceOfType<OkObjectResult>(await GetDetailsAsync(bank, isGebruiker: true));
         }
@@ -130,7 +130,7 @@ namespace ODPC.Test
         public async Task Details_toont_publicatie_aan_eigenaar_ongeacht_hoofdletters()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_uuid}", HttpStatusCode.OK, Create(UserId.ToUpperInvariant(), s_groep));
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_uuid}", HttpStatusCode.OK, Create(UserId.ToUpperInvariant(), s_groep));
 
             Assert.IsInstanceOfType<OkObjectResult>(await GetDetailsAsync(bank, isGebruiker: false));
         }
@@ -139,7 +139,7 @@ namespace ODPC.Test
         public async Task Details_geeft_404_als_gebruiker_geen_eigenaar_en_geen_groepsgebruiker_is()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_uuid}", HttpStatusCode.OK, Create("andere", s_groep));
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_uuid}", HttpStatusCode.OK, Create("andere", s_groep));
 
             Assert.IsInstanceOfType<NotFoundResult>(await GetDetailsAsync(bank, isGebruiker: false));
         }
@@ -148,7 +148,7 @@ namespace ODPC.Test
         public async Task Details_geeft_502_als_publicatiebank_faalt()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_uuid}", HttpStatusCode.InternalServerError);
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_uuid}", HttpStatusCode.InternalServerError);
 
             Assert.AreEqual(502, (await GetDetailsAsync(bank, isGebruiker: true) as StatusCodeResult)?.StatusCode);
         }

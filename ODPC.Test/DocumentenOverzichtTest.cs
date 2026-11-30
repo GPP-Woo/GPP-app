@@ -16,7 +16,7 @@ namespace ODPC.Test
 
         private static readonly Guid s_publicatie = Guid.NewGuid();
         private static readonly Guid s_groep = Guid.NewGuid();
-        private static readonly string s_publicatieUrl = $"/api/v2/publicaties/{s_publicatie}";
+        private static readonly string s_publicatieUrl = $"/api/v3/publicaties/{s_publicatie}";
 
         private static readonly OdpcUser s_user = new()
         {
@@ -41,7 +41,7 @@ namespace ODPC.Test
         {
             var bank = new StubPublicatiebankHandler()
                 .Respond(HttpMethod.Get, s_publicatieUrl, HttpStatusCode.OK, Create(eigenaar))
-                .Respond(HttpMethod.Get, "/api/v2/documenten", HttpStatusCode.OK,
+                .Respond(HttpMethod.Get, "/api/v3/documenten", HttpStatusCode.OK,
                     new PagedResponseModel<object> { Results = [new { officieleTitel = "doc", bestandsnaam = "a.pdf", bestandsformaat = "application/pdf", bestandsomvang = 1 }], Count = 1 });
 
             var controller = new DocumentenOverzichtController(bank.ClientFactory, new StubGebruikersgroepService([], isGebruiker));
@@ -58,7 +58,7 @@ namespace ODPC.Test
             var (result, bank) = await GetAsync("andere", isGebruiker: true);
 
             Assert.AreEqual(1, Count(result));
-            Assert.IsTrue(bank.Requests.Any(r => r.PathAndQuery.StartsWith("/api/v2/documenten")));
+            Assert.IsTrue(bank.Requests.Any(r => r.PathAndQuery.StartsWith("/api/v3/documenten")));
         }
 
         [TestMethod]
@@ -76,7 +76,7 @@ namespace ODPC.Test
 
             var page = (PagedResponseModel<JsonNode>)((OkObjectResult)result).Value!;
             Assert.AreEqual(0, page.Count);
-            Assert.IsFalse(bank.Requests.Any(r => r.PathAndQuery.StartsWith("/api/v2/documenten")));
+            Assert.IsFalse(bank.Requests.Any(r => r.PathAndQuery.StartsWith("/api/v3/documenten")));
         }
 
         [TestMethod]

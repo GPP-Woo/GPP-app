@@ -66,7 +66,7 @@ describe("usePublicatie", () => {
     const { publicatie } = mountComposable("pub-1");
     await flushPromises();
 
-    expect(lastCall()).toMatchObject({ url: "/api/v2/publicaties/pub-1", method: "GET" });
+    expect(lastCall()).toMatchObject({ url: "/api/v3/publicaties/pub-1", method: "GET" });
     expect(publicatie.value.officieleTitel).toBe("Bestaand");
   });
 
@@ -80,7 +80,7 @@ describe("usePublicatie", () => {
     await submitPublicatie();
 
     expect(lastCall()).toMatchObject({
-      url: "/api/v2/publicaties",
+      url: "/api/v3/publicaties",
       method: "POST",
       body: { publisher: "org-1", verantwoordelijke: "org-1", officieleTitel: "Nieuw" }
     });
@@ -99,7 +99,7 @@ describe("usePublicatie", () => {
     await submitPublicatie();
 
     expect(lastCall()).toMatchObject({
-      url: "/api/v2/publicaties/pub-1",
+      url: "/api/v3/publicaties/pub-1",
       method: "PUT",
       body: { publicatiestatus: "gepubliceerd" }
     });
@@ -127,7 +127,7 @@ describe("usePublicatie", () => {
     await flushPromises();
     await deletePublicatie();
 
-    expect(lastCall()).toMatchObject({ url: "/api/v2/publicaties/pub-1", method: "DELETE" });
+    expect(lastCall()).toMatchObject({ url: "/api/v3/publicaties/pub-1", method: "DELETE" });
 
     fetchMock.mockResolvedValueOnce(new Response("boom", { status: 500 }));
 

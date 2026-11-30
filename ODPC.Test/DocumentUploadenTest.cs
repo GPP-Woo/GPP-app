@@ -22,7 +22,7 @@ namespace ODPC.Test
         private static readonly Guid s_publicatie = Guid.NewGuid();
         private static readonly Guid s_docUuid = Guid.NewGuid();
         private static readonly Guid s_partUuid = Guid.NewGuid();
-        private static readonly string s_partPath = $"/api/v2/documenten/{s_docUuid}/bestandsdelen/{s_partUuid}";
+        private static readonly string s_partPath = $"/api/v3/documenten/{s_docUuid}/bestandsdelen/{s_partUuid}";
 
         private static readonly OdpcUser s_user = new()
         {
@@ -63,8 +63,8 @@ namespace ODPC.Test
         public async Task Initialiseert_document_in_publicatiebank()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_publicatie}", HttpStatusCode.OK, CreatePublicatie(UserId))
-                .Respond(HttpMethod.Post, "/api/v2/documenten", HttpStatusCode.Created, new PublicatieDocument { Uuid = s_docUuid, OfficieleTitel = "Document", Bestandsnaam = "a.pdf", Bestandsformaat = "application/pdf", Bestandsomvang = 10 });
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_publicatie}", HttpStatusCode.OK, CreatePublicatie(UserId))
+                .Respond(HttpMethod.Post, "/api/v3/documenten", HttpStatusCode.Created, new PublicatieDocument { Uuid = s_docUuid, OfficieleTitel = "Document", Bestandsnaam = "a.pdf", Bestandsformaat = "application/pdf", Bestandsomvang = 10 });
 
             var result = await new InitialiseerDocumentController(bank.ClientFactory, s_user).Post(CreateDocument(), default);
 
@@ -77,8 +77,8 @@ namespace ODPC.Test
         public async Task Geeft_fout_door_als_initialiseren_door_publicatiebank_faalt()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_publicatie}", HttpStatusCode.OK, CreatePublicatie(UserId))
-                .Respond(HttpMethod.Post, "/api/v2/documenten", HttpStatusCode.InternalServerError);
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_publicatie}", HttpStatusCode.OK, CreatePublicatie(UserId))
+                .Respond(HttpMethod.Post, "/api/v3/documenten", HttpStatusCode.InternalServerError);
 
             await Assert.ThrowsExactlyAsync<HttpRequestException>(() =>
                 new InitialiseerDocumentController(bank.ClientFactory, s_user).Post(CreateDocument(), default));
@@ -88,7 +88,7 @@ namespace ODPC.Test
         public async Task Initialiseert_geen_document_als_gebruiker_geen_eigenaar_van_publicatie_is()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/publicaties/{s_publicatie}", HttpStatusCode.OK, CreatePublicatie("andere"));
+                .Respond(HttpMethod.Get, $"/api/v3/publicaties/{s_publicatie}", HttpStatusCode.OK, CreatePublicatie("andere"));
 
             var result = await new InitialiseerDocumentController(bank.ClientFactory, s_user).Post(CreateDocument(), default);
 
@@ -100,7 +100,7 @@ namespace ODPC.Test
         public async Task Stuurt_bestandsdeel_door_naar_publicatiebank()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/documenten/{s_docUuid}", HttpStatusCode.OK, CreateBestaandDocument(UserId))
+                .Respond(HttpMethod.Get, $"/api/v3/documenten/{s_docUuid}", HttpStatusCode.OK, CreateBestaandDocument(UserId))
                 .Respond(HttpMethod.Put, s_partPath, HttpStatusCode.NoContent);
             using var client = await CreateUploadClientAsync(bank);
 
@@ -117,7 +117,7 @@ namespace ODPC.Test
         public async Task Meldt_fout_als_publicatiebank_het_bestandsdeel_weigert()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/documenten/{s_docUuid}", HttpStatusCode.OK, CreateBestaandDocument(UserId))
+                .Respond(HttpMethod.Get, $"/api/v3/documenten/{s_docUuid}", HttpStatusCode.OK, CreateBestaandDocument(UserId))
                 .Respond(HttpMethod.Put, s_partPath, HttpStatusCode.InternalServerError);
             using var client = await CreateUploadClientAsync(bank);
 
@@ -130,7 +130,7 @@ namespace ODPC.Test
         public async Task Stuurt_bestandsdeel_niet_door_als_gebruiker_geen_eigenaar_van_document_is()
         {
             var bank = new StubPublicatiebankHandler()
-                .Respond(HttpMethod.Get, $"/api/v2/documenten/{s_docUuid}", HttpStatusCode.OK, CreateBestaandDocument("andere"));
+                .Respond(HttpMethod.Get, $"/api/v3/documenten/{s_docUuid}", HttpStatusCode.OK, CreateBestaandDocument("andere"));
             using var client = await CreateUploadClientAsync(bank);
 
             using var response = await client.PutAsync(s_partPath, new StringContent("x"));
