@@ -22,7 +22,8 @@ export const Archiefnominatie = Object.freeze({
 
 export const BeschikbaarRechtsmiddel = Object.freeze({
   zienswijze: "zienswijze",
-  bezwaar: "bezwaar"
+  bezwaar: "bezwaar",
+  anders_geen: "anders_geen"
 });
 
 export type Publicatie = {
