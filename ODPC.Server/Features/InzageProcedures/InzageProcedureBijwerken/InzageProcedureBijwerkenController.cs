@@ -61,9 +61,12 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureBijwerken
 
             inzageProcedure.Publicatie = bestaandeInzageProcedure.Publicatie;
 
-            // urlReactieformulier is derived server-side from beschikbaarRechtsmiddel;
-            // clear it so the publicatiebank recomputes.
-            inzageProcedure.UrlReactieformulier = null;
+            // urlReactieformulier is derived server-side from beschikbaarRechtsmiddel, except for "anders_geen"
+            // where the user supplies it; otherwise clear it so the publicatiebank recomputes.
+            if (inzageProcedure.BeschikbaarRechtsmiddel != InzageProcedure.RechtsmiddelAndersGeen)
+            {
+                inzageProcedure.UrlReactieformulier = null;
+            }
 
             // inzage-procedure bijwerken
 

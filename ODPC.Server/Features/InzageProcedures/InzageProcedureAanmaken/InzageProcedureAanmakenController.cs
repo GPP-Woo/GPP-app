@@ -46,6 +46,12 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureAanmaken
                 return UnprocessableEntity(ModelState);
             }
 
+            // urlReactieformulier is alleen door de gebruiker in te vullen bij "anders_geen"
+            if (inzageProcedure.BeschikbaarRechtsmiddel != InzageProcedure.RechtsmiddelAndersGeen)
+            {
+                inzageProcedure.UrlReactieformulier = null;
+            }
+
             // inzage-procedure registreren/koppelen
 
             var url = "/api/v3/inzageprocedure";
