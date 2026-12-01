@@ -12,8 +12,6 @@ namespace ODPC.Features.InzageProcedures
         public required string BeschikbaarRechtsmiddel { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? UrlReactieformulier { get; set; }
-        public const string RechtsmiddelAndersGeen = "anders_geen";
-
         public DateOnly DatumBeginInzagetermijn { get; set; }
         public DateOnly DatumEindeInzagetermijn { get; set; }
         public bool AutomatischIntrekken { get; set; }
