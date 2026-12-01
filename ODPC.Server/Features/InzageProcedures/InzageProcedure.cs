@@ -16,4 +16,15 @@ namespace ODPC.Features.InzageProcedures
         public DateOnly DatumEindeInzagetermijn { get; set; }
         public bool AutomatischIntrekken { get; set; }
     }
+
+    [JsonConverter(typeof(JsonStringEnumConverter<BeschikbaarRechtsmiddel>))]
+    public enum BeschikbaarRechtsmiddel
+    {
+        [JsonStringEnumMemberName("zienswijze")]
+        Zienswijze,
+        [JsonStringEnumMemberName("bezwaar")]
+        Bezwaar,
+        [JsonStringEnumMemberName("ander")]
+        Ander
+    }
 }
