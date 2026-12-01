@@ -9,7 +9,7 @@ namespace ODPC.Features.InzageProcedures
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? UrlBekendmaking { get; set; }
         public required string Toelichting { get; set; }
-        public required string BeschikbaarRechtsmiddel { get; set; }
+        public required BeschikbaarRechtsmiddel BeschikbaarRechtsmiddel { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? UrlReactieformulier { get; set; }
         public DateOnly DatumBeginInzagetermijn { get; set; }

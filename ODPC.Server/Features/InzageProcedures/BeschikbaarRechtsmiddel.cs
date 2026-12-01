@@ -1,9 +1,15 @@
+using System.Text.Json.Serialization;
+
 namespace ODPC.Features.InzageProcedures
 {
-    public static class BeschikbaarRechtsmiddel
+    [JsonConverter(typeof(JsonStringEnumConverter<BeschikbaarRechtsmiddel>))]
+    public enum BeschikbaarRechtsmiddel
     {
-        public const string Zienswijze = "zienswijze";
-        public const string Bezwaar = "bezwaar";
-        public const string Ander = "ander";
+        [JsonStringEnumMemberName("zienswijze")]
+        Zienswijze,
+        [JsonStringEnumMemberName("bezwaar")]
+        Bezwaar,
+        [JsonStringEnumMemberName("ander")]
+        Ander
     }
 }
