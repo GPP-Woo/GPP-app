@@ -1,5 +1,6 @@
 ﻿using System.Text.Json.Nodes;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.WebUtilities;
 using ODPC.Apis.Odrc;
 using ODPC.Authentication;
 using ODPC.Features.Publicaties;
@@ -11,9 +12,8 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpGet("api/{version}/documenten")]
+        [HttpGet("api/v3/documenten")]
         public async Task<IActionResult> Get(
-            string version,
             [FromQuery] Guid publicatie,
             OdpcUser user,
             CancellationToken token,
@@ -26,7 +26,7 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
             using var publicatieClient = clientFactory.Create("Publicatie ophalen");
 
             using var publicatieResponse =
-                await publicatieClient.GetAsync($"/api/{version}/publicaties/{publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                await publicatieClient.GetAsync($"/api/v3/publicaties/{publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {
@@ -60,7 +60,12 @@ namespace ODPC.Features.Documenten.DocumentenOverzicht
 
             using var client = clientFactory.Create("Documenten ophalen");
 
-            var url = $"/api/{version}/documenten?publicatie={publicatie}&sorteer=officiele_titel&page={page}";
+            var url = QueryHelpers.AddQueryString("/api/v3/documenten", new Dictionary<string, string?>
+            {
+                ["publicatie"] = publicatie.ToString(),
+                ["sorteer"] = "officiele_titel",
+                ["page"] = page
+            });
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 

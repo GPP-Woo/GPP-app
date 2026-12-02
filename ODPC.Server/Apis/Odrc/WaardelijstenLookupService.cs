@@ -25,9 +25,9 @@ namespace ODPC.Apis.Odrc
 
             using var client = clientFactory.Create(reden);
 
-            await FetchCategorieAsync(client, resultaat, WaardelijstCategorieen.Organisatie, "/api/v2/organisaties", token);
-            await FetchCategorieAsync(client, resultaat, WaardelijstCategorieen.Informatiecategorie, "/api/v2/informatiecategorieen", token);
-            await FetchCategorieAsync(client, resultaat, WaardelijstCategorieen.Onderwerp, "/api/v2/onderwerpen", token);
+            await FetchCategorieAsync(client, resultaat, WaardelijstCategorieen.Organisatie, "/api/v3/organisaties", token);
+            await FetchCategorieAsync(client, resultaat, WaardelijstCategorieen.Informatiecategorie, "/api/v3/informatiecategorieen", token);
+            await FetchCategorieAsync(client, resultaat, WaardelijstCategorieen.Onderwerp, "/api/v3/onderwerpen", token);
 
             return resultaat;
         }

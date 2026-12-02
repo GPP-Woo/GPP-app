@@ -10,14 +10,14 @@ namespace ODPC.Features.Publicaties.PublicatieDetails
         OdpcUser user,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpGet("api/{version}/publicaties/{uuid:guid}")]
-        public async Task<IActionResult> Put(string version, Guid uuid, CancellationToken token)
+        [HttpGet("api/v3/publicaties/{uuid:guid}")]
+        public async Task<IActionResult> Put(Guid uuid, CancellationToken token)
         {
             // PUBLICATIEBANK
 
             using var client = clientFactory.Create("Publicatie ophalen");
 
-            var url = $"/api/{version}/publicaties/{uuid}";
+            var url = $"/api/v3/publicaties/{uuid}";
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 

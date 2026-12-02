@@ -9,14 +9,14 @@ namespace ODPC.Features.Publicaties.PublicatieVerwijderen
     [ApiController]
     public class PublicatieVerwijderenController(OdpcDbContext context, IOdrcClientFactory clientFactory, OdpcUser user) : ControllerBase
     {
-        [HttpDelete("api/{version}/publicaties/{uuid:guid}")]
-        public async Task<IActionResult> Delete(string version, Guid uuid, CancellationToken token)
+        [HttpDelete("api/v3/publicaties/{uuid:guid}")]
+        public async Task<IActionResult> Delete(Guid uuid, CancellationToken token)
         {
             // PUBLICATIEBANK
 
             using var client = clientFactory.Create("Publicatie verwijderen");
 
-            var url = $"/api/{version}/publicaties/{uuid}";
+            var url = $"/api/v3/publicaties/{uuid}";
 
             // publicatie ophalen
             using var getResponse = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);

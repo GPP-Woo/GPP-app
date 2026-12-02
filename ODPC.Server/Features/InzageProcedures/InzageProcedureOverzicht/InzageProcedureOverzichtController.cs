@@ -10,9 +10,8 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureOverzicht
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpGet("api/{version}/inzageprocedure")]
+        [HttpGet("api/v3/inzageprocedure")]
         public async Task<IActionResult> Get(
-            string version,
             [FromQuery] Guid publicatie,
             OdpcUser user,
             CancellationToken token)
@@ -24,7 +23,7 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureOverzicht
             // publicatie ophalen
 
             using var publicatieResponse = await client.GetAsync(
-                $"/api/{version}/publicaties/{publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                $"/api/v3/publicaties/{publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {
@@ -56,7 +55,7 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureOverzicht
 
             // inzage-procedure ophalen: een publicatie heeft er ten hoogste één
 
-            var url = $"/api/{version}/inzageprocedure?publicatie={publicatie}";
+            var url = $"/api/v3/inzageprocedure?publicatie={publicatie}";
 
             using var response = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);
 

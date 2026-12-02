@@ -17,7 +17,7 @@ export const useInzageProcedure = (uuid: MaybeRefOrGetter<string | undefined>) =
     error: inzageProcedureError,
     refetch: refetchInzageProcedure
   } = useAllPages<InzageProcedure>(() =>
-    pubUuid.value ? `/api/v2/inzageprocedure?publicatie=${pubUuid.value}` : null
+    pubUuid.value ? `/api/v3/inzageprocedure?publicatie=${pubUuid.value}` : null
   );
 
   watch(data, (value) => (inzageProcedure.value = value?.[0] ?? null));
@@ -32,7 +32,7 @@ export const useInzageProcedure = (uuid: MaybeRefOrGetter<string | undefined>) =
     statusCode
   } = useFetchApi(
     () =>
-      `/api/v2/inzageprocedure${inzageProcedure.value?.uuid ? "/" + inzageProcedure.value.uuid : ""}`,
+      `/api/v3/inzageprocedure${inzageProcedure.value?.uuid ? "/" + inzageProcedure.value.uuid : ""}`,
     { immediate: false }
   ).json<InzageProcedure>();
 

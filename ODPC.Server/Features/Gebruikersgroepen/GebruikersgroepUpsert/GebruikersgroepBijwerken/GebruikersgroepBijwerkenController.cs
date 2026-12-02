@@ -82,7 +82,7 @@ namespace ODPC.Features.Gebruikersgroepen.GebruikersgroepUpsert.GebruikersgroepB
             {
                 using var client = clientFactory.Create("Organisatie-eenheid bijwerken");
 
-                var url = $"/api/v2/accounts/organisatie-eenheden/{uuid}";
+                var url = $"/api/v3/accounts/organisatie-eenheden/{uuid}";
 
                 using var response = await client.PutAsJsonAsync(url, new { naam = model.Naam }, token);
 

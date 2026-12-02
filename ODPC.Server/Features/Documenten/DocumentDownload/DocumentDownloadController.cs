@@ -10,15 +10,15 @@ namespace ODPC.Features.Documenten.DocumentDownload
         OdpcUser user,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpGet("api/{version}/documenten/{uuid:guid}/download")]
-        public async Task<IActionResult> Get(string version, Guid uuid, CancellationToken token)
+        [HttpGet("api/v3/documenten/{uuid:guid}/download")]
+        public async Task<IActionResult> Get(Guid uuid, CancellationToken token)
         {
             // document ophalen uit het ODRC
 
             using var documentClient = clientFactory.Create("Document ophalen");
 
             using var documentResponse =
-                await documentClient.GetAsync($"/api/{version}/documenten/{uuid}", HttpCompletionOption.ResponseHeadersRead, token);
+                await documentClient.GetAsync($"/api/v3/documenten/{uuid}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!documentResponse.IsSuccessStatusCode)
             {
@@ -37,7 +37,7 @@ namespace ODPC.Features.Documenten.DocumentDownload
             using var publicatieClient = clientFactory.Create("Publicatie ophalen");
 
             using var publicatieResponse =
-                await publicatieClient.GetAsync($"/api/{version}/publicaties/{documentJson.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                await publicatieClient.GetAsync($"/api/v3/publicaties/{documentJson.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {

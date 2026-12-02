@@ -1,14 +1,34 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using ODPC.Apis.Odrc;
+using ODPC.Authentication;
 
 namespace ODPC.Features.Documenten.UploadBestandsdeel
 {
     public class UploadBestandsdeelEndpoint
     {
         public static void Map(IEndpointRouteBuilder builder) => builder.MapPut(
-            "api/{version}/documenten/{docUuid:guid}/bestandsdelen/{partUuid:guid}",
-            async (HttpRequest request, IOdrcClientFactory clientFactory, IConfiguration config, CancellationToken token) =>
+            "api/v3/documenten/{docUuid:guid}/bestandsdelen/{partUuid:guid}",
+            async (Guid docUuid, Guid partUuid, HttpRequest request, IOdrcClientFactory clientFactory, OdpcUser user, IConfiguration config, CancellationToken token) =>
             {
+                // document ophalen
+                using var documentClient = clientFactory.Create("Document ophalen");
+
+                using var documentResponse =
+                    await documentClient.GetAsync($"/api/v3/documenten/{docUuid}", HttpCompletionOption.ResponseHeadersRead, token);
+
+                if (!documentResponse.IsSuccessStatusCode)
+                {
+                    return Results.StatusCode(502);
+                }
+
+                var documentJson = await documentResponse.Content.ReadFromJsonAsync<PublicatieDocument>(token);
+
+                if (!string.Equals(documentJson?.Eigenaar?.identifier, user.Id, StringComparison.OrdinalIgnoreCase))
+                {
+                    return Results.NotFound();
+                }
+
+                // bestandsdeel uploaden
                 using var client = clientFactory.Create("Upload bestandsdeel");
                 var timeoutInMinutes = int.TryParse(config["UPLOAD_TIMEOUT_MINUTES"], out var m)
                     ? m
@@ -19,7 +39,7 @@ namespace ODPC.Features.Documenten.UploadBestandsdeel
                 content.Headers.Add("Content-Type", request.Headers.ContentType.AsEnumerable());
                 content.Headers.ContentLength = request.Headers.ContentLength;
 
-                using var requestMessage = new HttpRequestMessage(HttpMethod.Put, request.Path);
+                using var requestMessage = new HttpRequestMessage(HttpMethod.Put, $"/api/v3/documenten/{docUuid}/bestandsdelen/{partUuid}");
                 requestMessage.Content = content;
                 using var response = await client.SendAsync(requestMessage, HttpCompletionOption.ResponseHeadersRead, token);
 
