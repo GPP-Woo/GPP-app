@@ -9,7 +9,7 @@ namespace ODPC.Features.InzageProcedures
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? UrlBekendmaking { get; set; }
         public required string Toelichting { get; set; }
-        public required BeschikbaarRechtsmiddel BeschikbaarRechtsmiddel { get; set; }
+        public required string BeschikbaarRechtsmiddel { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? UrlReactieformulier { get; set; }
         public DateOnly DatumBeginInzagetermijn { get; set; }
@@ -17,14 +17,10 @@ namespace ODPC.Features.InzageProcedures
         public bool AutomatischIntrekken { get; set; }
     }
 
-    [JsonConverter(typeof(JsonStringEnumConverter<BeschikbaarRechtsmiddel>))]
-    public enum BeschikbaarRechtsmiddel
+    public static class BeschikbaarRechtsmiddel
     {
-        [JsonStringEnumMemberName("zienswijze")]
-        Zienswijze,
-        [JsonStringEnumMemberName("bezwaar")]
-        Bezwaar,
-        [JsonStringEnumMemberName("ander")]
-        Ander
+        public const string Zienswijze = "zienswijze";
+        public const string Bezwaar = "bezwaar";
+        public const string Ander = "ander";
     }
 }

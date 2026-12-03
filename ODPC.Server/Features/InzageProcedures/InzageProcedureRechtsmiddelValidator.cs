@@ -2,10 +2,21 @@ using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace ODPC.Features.InzageProcedures
 {
-    public static class InzageProcedureUrlValidator
+    public static class InzageProcedureRechtsmiddelValidator
     {
         public static bool IsValid(InzageProcedure inzageProcedure, ModelStateDictionary modelState)
         {
+            // alleen inkomende verzoeken worden gevalideerd; de publicatiebank kan later waarden toevoegen
+            if (inzageProcedure.BeschikbaarRechtsmiddel is not (
+                BeschikbaarRechtsmiddel.Zienswijze or BeschikbaarRechtsmiddel.Bezwaar or BeschikbaarRechtsmiddel.Ander))
+            {
+                modelState.AddModelError(
+                    nameof(InzageProcedure.BeschikbaarRechtsmiddel),
+                    "Beschikbaar rechtsmiddel moet zienswijze, bezwaar of ander zijn");
+
+                return false;
+            }
+
             // bij andere rechtsmiddelen wordt urlReactieformulier genegeerd en afgeleid
             if (inzageProcedure.BeschikbaarRechtsmiddel != BeschikbaarRechtsmiddel.Ander
                 || string.IsNullOrEmpty(inzageProcedure.UrlReactieformulier))

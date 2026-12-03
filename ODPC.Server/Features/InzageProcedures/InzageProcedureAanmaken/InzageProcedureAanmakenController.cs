@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using ODPC.Apis.Odrc;
 using ODPC.Features.Publicaties;
 
@@ -46,7 +46,7 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureAanmaken
                 return UnprocessableEntity(ModelState);
             }
 
-            if (!InzageProcedureUrlValidator.IsValid(inzageProcedure, ModelState))
+            if (!InzageProcedureRechtsmiddelValidator.IsValid(inzageProcedure, ModelState))
             {
                 return UnprocessableEntity(ModelState);
             }
