@@ -1,0 +1,29 @@
+using Microsoft.AspNetCore.Mvc.ModelBinding;
+
+namespace ODPC.Features.InzageProcedures
+{
+    public static class InzageProcedureUrlValidator
+    {
+        public static bool IsValid(InzageProcedure inzageProcedure, ModelStateDictionary modelState)
+        {
+            // bij andere rechtsmiddelen wordt urlReactieformulier genegeerd en afgeleid
+            if (inzageProcedure.BeschikbaarRechtsmiddel != BeschikbaarRechtsmiddel.Ander
+                || string.IsNullOrEmpty(inzageProcedure.UrlReactieformulier))
+            {
+                return true;
+            }
+
+            if (!Uri.TryCreate(inzageProcedure.UrlReactieformulier, UriKind.Absolute, out var uri)
+                || uri.Scheme != Uri.UriSchemeHttps)
+            {
+                modelState.AddModelError(
+                    nameof(InzageProcedure.UrlReactieformulier),
+                    "URL reactieformulier moet een geldige https-URL zijn");
+
+                return false;
+            }
+
+            return true;
+        }
+    }
+}
