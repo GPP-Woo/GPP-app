@@ -13,6 +13,15 @@ namespace ODPC.Features.InzageProcedures
                 return true;
             }
 
+            if (inzageProcedure.UrlReactieformulier.Length > 1000)
+            {
+                modelState.AddModelError(
+                    nameof(InzageProcedure.UrlReactieformulier),
+                    "URL reactieformulier mag maximaal 1000 tekens bevatten");
+
+                return false;
+            }
+
             if (!Uri.TryCreate(inzageProcedure.UrlReactieformulier, UriKind.Absolute, out var uri)
                 || uri.Scheme != Uri.UriSchemeHttps)
             {

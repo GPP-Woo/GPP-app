@@ -99,6 +99,7 @@
           id="urlReactieformulier"
           type="url"
           pattern="https://.*"
+          maxlength="1000"
           v-model.trim="model.urlReactieformulier"
           :placeholder="isAnder ? 'https://' : 'Wordt na opslaan opnieuw afgeleid'"
           :disabled="!isAnder"
