@@ -68,21 +68,47 @@
           Bezwaar</label
         >
 
+        <label
+          ><input
+            id="ander"
+            type="radio"
+            name="beschikbaarRechtsmiddel"
+            v-model="model.beschikbaarRechtsmiddel"
+            :value="BeschikbaarRechtsmiddel.ander"
+            required
+            :aria-invalid="!model.beschikbaarRechtsmiddel"
+            aria-describedby="beschikbaarRechtsmiddelError"
+          />
+          Anders / geen</label
+        >
+
         <span id="beschikbaarRechtsmiddelError" class="error"
           >Beschikbaar rechtsmiddel is een verplicht veld</span
         >
       </div>
 
-      <div v-if="model.uuid" class="form-group">
+      <div v-if="model.uuid || isAnder" class="form-group">
         <label for="urlReactieformulier">URL reactieformulier</label>
+
+        <span v-if="isAnder" class="help"
+          >Geef in de toelichting aan hoe burgers zich tegen het besluit kunnen verzetten. Geef
+          hieronder eventueel een URL naar de website waar ze dat kunnen doen.</span
+        >
 
         <input
           id="urlReactieformulier"
           type="url"
-          :value="model.urlReactieformulier"
-          placeholder="Wordt na opslaan opnieuw afgeleid"
-          disabled
+          pattern="https://.*"
+          maxlength="1000"
+          v-model.trim="model.urlReactieformulier"
+          :placeholder="isAnder ? 'https://' : 'Wordt na opslaan opnieuw afgeleid'"
+          :disabled="!isAnder"
+          aria-describedby="urlReactieformulierError"
         />
+
+        <span id="urlReactieformulierError" class="error"
+          >Voer een geldig URL reactieformulier in (https://)</span
+        >
       </div>
 
       <div class="form-group">
@@ -169,6 +195,10 @@ const linkInzageProcedure = () =>
     automatischIntrekken: false
   });
 
+const isAnder = computed(
+  () => model.value?.beschikbaarRechtsmiddel === BeschikbaarRechtsmiddel.ander
+);
+
 const pendingDelete = computed({
   get: () => model.value?.pendingAction === "delete",
   set: (checked) => {
@@ -198,7 +228,7 @@ watch(
   }
 );
 
-// urlReactieformulier is derived server-side from beschikbaarRechtsmiddel, so clear the stale value on change.
+// urlReactieformulier is derived server-side (or user-supplied for ander), so clear the stale value on change.
 watch(
   () => model.value?.beschikbaarRechtsmiddel,
   (_, oldRechtsmiddel) => {

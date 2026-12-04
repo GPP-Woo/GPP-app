@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using ODPC.Apis.Odrc;
 using ODPC.Features.Publicaties;
 
@@ -59,11 +59,23 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureBijwerken
                 return UnprocessableEntity(ModelState);
             }
 
+            if (!InzageProcedureRechtsmiddelValidator.IsValid(inzageProcedure, ModelState))
+            {
+                return UnprocessableEntity(ModelState);
+            }
+
             inzageProcedure.Publicatie = bestaandeInzageProcedure.Publicatie;
 
-            // urlReactieformulier is derived server-side from beschikbaarRechtsmiddel;
-            // clear it so the publicatiebank recomputes.
-            inzageProcedure.UrlReactieformulier = null;
+            // urlReactieformulier wordt afgeleid, behalve bij "ander" (door gebruiker ingevuld)
+            if (inzageProcedure.BeschikbaarRechtsmiddel != BeschikbaarRechtsmiddel.Ander)
+            {
+                inzageProcedure.UrlReactieformulier = null;
+            }
+            else
+            {
+                // lege string zodat de publicatiebank de url niet zelf afleidt
+                inzageProcedure.UrlReactieformulier ??= "";
+            }
 
             // inzage-procedure bijwerken
 

@@ -119,6 +119,12 @@ body {
   .alert {
     color: var(--danger);
   }
+
+  .help {
+    display: block;
+    font-style: italic;
+    margin-block-end: var(--spacing-small);
+  }
 }
 
 details {

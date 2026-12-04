@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 using ODPC.Apis.Odrc;
 using ODPC.Features.Publicaties;
 
@@ -44,6 +44,22 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureAanmaken
             if (!InzageProcedureDatumValidator.IsValid(inzageProcedure, publicatie, ModelState))
             {
                 return UnprocessableEntity(ModelState);
+            }
+
+            if (!InzageProcedureRechtsmiddelValidator.IsValid(inzageProcedure, ModelState))
+            {
+                return UnprocessableEntity(ModelState);
+            }
+
+            // urlReactieformulier is alleen door de gebruiker in te vullen bij "ander"
+            if (inzageProcedure.BeschikbaarRechtsmiddel != BeschikbaarRechtsmiddel.Ander)
+            {
+                inzageProcedure.UrlReactieformulier = null;
+            }
+            else
+            {
+                // lege string zodat de publicatiebank de url niet zelf afleidt
+                inzageProcedure.UrlReactieformulier ??= "";
             }
 
             // inzage-procedure registreren/koppelen
