@@ -258,10 +258,15 @@ daarna de volgende velden in:
   de begindatum liggen. Valt de einddatum in een weekend of op een feestdag, dan schuift de
   publicatiebank deze bij het opslaan automatisch op naar de eerstvolgende werkdag.
 - ``Beschikbaar rechtsmiddel`` \*: Kies of burgers een **Zienswijze** of een **Bezwaar** kunnen
-  indienen.
+  indienen. Er kan ook gekozen worden voor **Anders / Geen**.
 - ``URL reactieformulier``: De link naar het formulier waarmee burgers kunnen reageren. Dit
-  veld vul je niet zelf in: na het opslaan wordt het standaardformulier voor het gekozen
-  rechtsmiddel ingevuld, zoals ingesteld in de publicatiebank.
+  veld vul je niet altijd zelf in:
+
+  - Als hierboven is gekozen voor **Zienswijze** of **Bezwaar**, dan
+    wordt na het opslaan wordt het standaardformulier voor het gekozen rechtsmiddel ingevuld, 
+    zoals ingesteld in de publicatiebank.
+  - Als bij hierboven is gekozen voor **Anders / Geen**, dan 
+    kan ``URL reactieformulier`` door de gebruiker handmatig worden ingevuld.
 - ``Toelichting`` \*: Een toelichting voor burgers, bijvoorbeeld wat er ter inzage ligt en
   hoe ze kunnen reageren.
 - ``URL bekendmaking``: Indien al bekend, de link naar de officiële bekendmaking op officielebekendmakingen.nl.
