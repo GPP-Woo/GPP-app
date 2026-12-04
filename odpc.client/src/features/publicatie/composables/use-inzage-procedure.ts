@@ -56,7 +56,7 @@ export const useInzageProcedure = (uuid: MaybeRefOrGetter<string | undefined>) =
       toast.add({
         text:
           statusCode.value === HTTP_UNPROCESSABLE_ENTITY
-            ? `Inzage-procedure kon niet worden opgeslagen: ongeldige datum-range of ongeldig https-URL.`
+            ? `De inzage-procedure kon niet worden opgeslagen: mogelijk ligt de begindatum van de inzage-procedure vóór de publicatiedatum of is er een ongeldig URL ingevoerd. Pas aan en sla de publicatie opnieuw op.`
             : `De Inzage-procedure kon niet worden ${inzageProcedure.value.pendingAction === "delete" ? "verwijderd" : "opgeslagen"}, probeer het nogmaals...`,
         type: "error"
       });
