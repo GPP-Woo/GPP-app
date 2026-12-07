@@ -13,7 +13,7 @@ namespace ODPC.Features.Publicaties.PublicatieBijwerken
         IGebruikersgroepService gebruikersgroepService,
         OdpcUser user) : ControllerBase
     {
-        [HttpPut("api/v3/publicaties/{uuid:guid}")]
+        [HttpPut("api/v2/publicaties/{uuid:guid}")]
         public async Task<IActionResult> Put(Guid uuid, Publicatie publicatie, CancellationToken token)
         {
             Guid? eigenaarGroepIdentifier = Guid.TryParse(publicatie.EigenaarGroep?.identifier, out var identifier)
@@ -56,7 +56,7 @@ namespace ODPC.Features.Publicaties.PublicatieBijwerken
 
             using var client = clientFactory.Create("Publicatie bijwerken");
 
-            var url = $"/api/v3/publicaties/{uuid}";
+            var url = $"/api/v2/publicaties/{uuid}";
 
             // publicatie ophalen
             using var getResponse = await client.GetAsync(url, HttpCompletionOption.ResponseHeadersRead, token);

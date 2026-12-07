@@ -10,7 +10,7 @@ namespace ODPC.Features.Publicaties.PublicatieRegistreren
         IGebruikersgroepService gebruikersgroepService,
         OdpcUser user) : ControllerBase
     {
-        [HttpPost("api/v3/publicaties")]
+        [HttpPost("api/v2/publicaties")]
         public async Task<IActionResult> Post(Publicatie publicatie, CancellationToken token)
         {
             Guid? eigenaarGroepIdentifier = Guid.TryParse(publicatie.EigenaarGroep?.identifier, out var identifier)
@@ -53,7 +53,7 @@ namespace ODPC.Features.Publicaties.PublicatieRegistreren
 
             using var client = clientFactory.Create("Publicatie registreren");
 
-            var url = "/api/v3/publicaties";
+            var url = "/api/v2/publicaties";
 
             publicatie.Eigenaar = new Eigenaar { identifier = user.Id, weergaveNaam = user.FullName };
 

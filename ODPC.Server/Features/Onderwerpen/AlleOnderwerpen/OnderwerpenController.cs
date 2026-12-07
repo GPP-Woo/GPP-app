@@ -8,12 +8,12 @@ namespace ODPC.Features.Onderwerpen.AlleOnderwerpen
     [ApiController]
     public class OnderwerpenController(IOdrcClientFactory clientFactory) : ControllerBase
     {
-        [HttpGet("api/v3/onderwerpen")]
+        [HttpGet("api/v2/onderwerpen")]
         public async Task<IActionResult> Get(CancellationToken token, [FromQuery] string? page = "1")
         {
             // onderwerpen ophalen uit het ODRC
             using var client = clientFactory.Create("Onderwerpen ophalen");
-            var url = QueryHelpers.AddQueryString("/api/v3/onderwerpen", new Dictionary<string, string?>
+            var url = QueryHelpers.AddQueryString("/api/v2/onderwerpen", new Dictionary<string, string?>
             {
                 ["page"] = page,
                 ["publicatiestatus"] = "concept,gepubliceerd"

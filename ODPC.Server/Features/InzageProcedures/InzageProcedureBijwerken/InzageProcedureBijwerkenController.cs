@@ -9,12 +9,12 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureBijwerken
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpPut("api/v3/inzageprocedure/{uuid:guid}")]
+        [HttpPut("api/v2/inzageprocedure/{uuid:guid}")]
         public async Task<IActionResult> Put(Guid uuid, InzageProcedure inzageProcedure, CancellationToken token)
         {
             using var client = clientFactory.Create("Inzageprocedure bijwerken");
 
-            var url = $"/api/v3/inzageprocedure/{uuid}";
+            var url = $"/api/v2/inzageprocedure/{uuid}";
 
             // bestaande inzageprocedure ophalen: de daaraan gekoppelde publicatie is leidend voor de autorisatiecheck,
             // niet het publicatieveld in de binnenkomende request, dat mogelijk gemanipuleerd is
@@ -35,7 +35,7 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureBijwerken
             // publicatie ophalen
 
             using var publicatieResponse = await client.GetAsync(
-                $"/api/v3/publicaties/{bestaandeInzageProcedure.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                $"/api/v2/publicaties/{bestaandeInzageProcedure.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {

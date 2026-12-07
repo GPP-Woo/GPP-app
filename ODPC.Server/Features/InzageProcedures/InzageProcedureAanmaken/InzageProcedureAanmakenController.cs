@@ -9,14 +9,14 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureAanmaken
         IOdrcClientFactory clientFactory,
         IGebruikersgroepService gebruikersgroepService) : ControllerBase
     {
-        [HttpPost("api/v3/inzageprocedure")]
+        [HttpPost("api/v2/inzageprocedure")]
         public async Task<IActionResult> Post(InzageProcedure inzageProcedure, CancellationToken token)
         {
             using var client = clientFactory.Create("Inzageprocedure aanmaken");
 
             // publicatie ophalen om de eigenaar-groep van de publicatie te bepalen
             using var publicatieResponse = await client.GetAsync(
-                $"/api/v3/publicaties/{inzageProcedure.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
+                $"/api/v2/publicaties/{inzageProcedure.Publicatie}", HttpCompletionOption.ResponseHeadersRead, token);
 
             if (!publicatieResponse.IsSuccessStatusCode)
             {
@@ -64,7 +64,7 @@ namespace ODPC.Features.InzageProcedures.InzageProcedureAanmaken
 
             // inzage-procedure registreren/koppelen
 
-            var url = "/api/v3/inzageprocedure";
+            var url = "/api/v2/inzageprocedure";
 
             using var response = await client.PostAsJsonAsync(url, inzageProcedure, token);
 
