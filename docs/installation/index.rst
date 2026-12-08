@@ -109,7 +109,7 @@ gedaan, en wordt de juiste eigenaar van een publicatie vastgelegd.
 
 .. note:: Deze versie van de GPP-App gebruikt de ``/api/v2``-endpoints van de
    publicatiebank, inclusief die voor inzageprocedures. Die zijn beschikbaar vanaf
-   GPP-Publicatiebank 3.0.0. Gebruik daarom GPP-Publicatiebank 3.0.0 of nieuwer.
+   GPP-Publicatiebank 3.0.1. Gebruik daarom GPP-Publicatiebank 3.0.1 of nieuwer.
 
 .. _installation_index_oidc:
 
