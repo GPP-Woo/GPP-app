@@ -7,14 +7,14 @@ namespace ODPC.Features.Documenten.UploadBestandsdeel
     public class UploadBestandsdeelEndpoint
     {
         public static void Map(IEndpointRouteBuilder builder) => builder.MapPut(
-            "api/v3/documenten/{docUuid:guid}/bestandsdelen/{partUuid:guid}",
+            "api/v2/documenten/{docUuid:guid}/bestandsdelen/{partUuid:guid}",
             async (Guid docUuid, Guid partUuid, HttpRequest request, IOdrcClientFactory clientFactory, OdpcUser user, IConfiguration config, CancellationToken token) =>
             {
                 // document ophalen
                 using var documentClient = clientFactory.Create("Document ophalen");
 
                 using var documentResponse =
-                    await documentClient.GetAsync($"/api/v3/documenten/{docUuid}", HttpCompletionOption.ResponseHeadersRead, token);
+                    await documentClient.GetAsync($"/api/v2/documenten/{docUuid}", HttpCompletionOption.ResponseHeadersRead, token);
 
                 if (!documentResponse.IsSuccessStatusCode)
                 {
@@ -39,7 +39,7 @@ namespace ODPC.Features.Documenten.UploadBestandsdeel
                 content.Headers.Add("Content-Type", request.Headers.ContentType.AsEnumerable());
                 content.Headers.ContentLength = request.Headers.ContentLength;
 
-                using var requestMessage = new HttpRequestMessage(HttpMethod.Put, $"/api/v3/documenten/{docUuid}/bestandsdelen/{partUuid}");
+                using var requestMessage = new HttpRequestMessage(HttpMethod.Put, $"/api/v2/documenten/{docUuid}/bestandsdelen/{partUuid}");
                 requestMessage.Content = content;
                 using var response = await client.SendAsync(requestMessage, HttpCompletionOption.ResponseHeadersRead, token);
 

@@ -8,12 +8,12 @@ namespace ODPC.Features.Organisaties.AlleOrganisaties
     [ApiController]
     public class OrganisatiesController(IOdrcClientFactory clientFactory) : ControllerBase
     {
-        [HttpGet("api/v3/organisaties")]
+        [HttpGet("api/v2/organisaties")]
         public async Task<IActionResult> Get(CancellationToken token, [FromQuery] string? page = "1")
         {
             // organisaties ophalen uit het ODRC
             using var client = clientFactory.Create("Organisaties ophalen");
-            var url = QueryHelpers.AddQueryString("/api/v3/organisaties", new Dictionary<string, string?>
+            var url = QueryHelpers.AddQueryString("/api/v2/organisaties", new Dictionary<string, string?>
             {
                 ["page"] = page
             });

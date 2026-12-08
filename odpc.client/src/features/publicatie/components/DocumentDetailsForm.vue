@@ -17,7 +17,7 @@
         <span v-if="warnings?.length" class="icon-before alert">mogelijk dubbel</span>
 
         <a
-          :href="`/api/v3/documenten/${doc.uuid}/download`"
+          :href="`/api/v2/documenten/${doc.uuid}/download`"
           :title="
             !doc.uploadVoltooid
               ? `Upload ${doc.bestandsnaam} is mislukt`

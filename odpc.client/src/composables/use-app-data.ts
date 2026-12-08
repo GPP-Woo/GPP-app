@@ -18,9 +18,9 @@ const fetcher = (url: string) =>
 
 const fetchLijsten = async () =>
   promiseAll({
-    organisaties: fetcher("/api/v3/organisaties"),
-    informatiecategorieen: fetcher("/api/v3/informatiecategorieen"),
-    onderwerpen: fetcher("/api/v3/onderwerpen")
+    organisaties: fetcher("/api/v2/organisaties"),
+    informatiecategorieen: fetcher("/api/v2/informatiecategorieen"),
+    onderwerpen: fetcher("/api/v2/onderwerpen")
   });
 
 const user = ref<User | null>(null);
